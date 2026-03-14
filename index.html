@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud King Institute - Cloud Computing Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        header {
+            background-color: #2c3e50; /* Dark blue */
+            color: #fff;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        header .logo {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        header .tagline {
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+        nav {
+            background-color: #34495e; /* Slightly lighter dark blue */
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #2ecc71; /* Green hover */
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('hero-bg.png') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            background-attachment: fixed; /* Parallax effect */
+        }
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        .btn {
+            background-color: #2ecc71; /* Green */
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn:hover {
+            background-color: #27ae60; /* Darker green */
+            transform: translateY(-2px);
+        }
+        .section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .section:nth-of-type(even) {
+            background-color: #e0e6e4;
+        }
+        .section h2 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: #2ecc71;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .features-grid, .courses-grid, .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .feature-item, .course-item, .team-member {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .feature-item:hover, .course-item:hover, .team-member:hover {
+            transform: translateY(-10px);
+        }
+        .feature-item img, .course-item img, .team-member img {
+            width: 100%;
+            height: 200px; /* Fixed height for consistency */
+            object-fit: cover; /* Ensures image covers the area */
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .feature-item h3, .course-item h3, .team-member h3 {
+            color: #2ecc71;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        .team-member .role {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .contact-form input, .contact-form textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .contact-form button {
+            background-color: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+        .contact-form button:hover {
+            background-color: #34495e;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+        footer .social-links a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 1.5em;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer .social-links a:hover {
+            color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">Cloud King Institute</div>
+            <p class="tagline">Empowering the Next Generation of Cloud Professionals</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="#about">About Us</a>
+            <a href="#courses">Courses</a>
+            <a href="#faculty">Our Faculty</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Unlock Your Potential in Cloud Computing</h1>
+            <p>Join Cloud King Institute and master the skills needed to thrive in the world of AWS, Azure, and Google Cloud under the expert guidance of Mukesh Sir.</p>
+            <a href="#courses" class="btn">Explore Courses</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Cloud King Institute</h2>
+            <p>Cloud King Institute is dedicated to providing cutting-edge education in Cloud Computing. Our comprehensive programs are designed by industry experts to equip students with practical skills and in-depth knowledge, making them job-ready for the evolving cloud landscape. We believe in hands-on learning and real-world project experience.</p>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <img src="cloud_training_1.png" alt="Expert Faculty">
+                    <h3>Expert-Led Training</h3>
+                    <p>Learn from seasoned professionals with extensive experience in leading cloud platforms.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="cloud_training_2.png" alt="Hands-on Projects">
+                    <h3>Hands-On Projects</h3>
+                    <p>Gain practical experience through real-world projects and case studies.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="cloud_training_3.png" alt="Career Support">
+                    <h3>Career Support</h3>
+                    <p>Receive guidance for placements, interviews, and career advancement in the cloud industry.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="section">
+        <div class="container">
+            <h2>Our Popular Cloud Courses</h2>
+            <p>Choose from our specialized courses designed for various skill levels and career goals.</p>
+            <div class="courses-grid">
+                <div class="course-item">
+                    <img src="aws_course.png" alt="AWS Course">
+                    <h3>AWS Cloud Practitioner</h3>
+                    <p>Foundation course for understanding Amazon Web Services.</p>
+                    <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.9em;">Learn More</a>
+                </div>
+                <div class="course-item">
+                    <img src="azure_course.png" alt="Azure Course">
+                    <h3>Microsoft Azure Fundamentals</h3>
+                    <p>Master the basics of Azure cloud services and solutions.</p>
+                    <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.9em;">Learn More</a>
+                </div>
+                <div class="course-item">
+                    <img src="devops_course.png" alt="DevOps Course">
+                    <h3>DevOps on Cloud</h3>
+                    <p>Integrate DevOps practices with leading cloud platforms.</p>
+                    <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.9em;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faculty" class="section">
+        <div class="container">
+            <h2>Meet Our Expert Faculty</h2>
+            <p>Our team of dedicated instructors brings years of industry experience to the classroom.</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="mukesh_sir.png" alt="Mukesh Sir">
+                    <h3>Mukesh Sir</h3>
+                    <p class="role">Lead Cloud Architect & Instructor</p>
+                    <p>Mukesh Sir is a renowned expert in Cloud Computing with over 15 years of experience. His engaging teaching style and deep understanding of AWS, Azure, and Google Cloud make complex topics easy to grasp for students.</p>
+                </div>
+                <div class="team-member">
+                    <img src="instructor_2.png" alt="Instructor Name">
+                    <h3>Priya Sharma</h3>
+                    <p class="role">Senior Azure Trainer</p>
+                    <p>Priya specializes in Azure solutions and helps students achieve certification with her practical insights and clear explanations.</p>
+                </div>
+                <div class="team-member">
+                    <img src="instructor_3.png" alt="Instructor Name">
+                    <h3>Rajesh Kumar</h3>
+                    <p class="role">DevOps & GCP Specialist</p>
+                    <p>Rajesh brings his vast experience in DevOps methodologies and Google Cloud Platform to empower students with cutting-edge skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p>Have questions? Reach out to us and our team will get back to you shortly.</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Subject">
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Cloud King Institute. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">F</a> <a href="#" aria-label="Twitter">T</a>
+                <a href="#" aria-label="LinkedIn">L</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
